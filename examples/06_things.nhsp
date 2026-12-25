@@ -1,0 +1,32 @@
+-- A `thing` groups fields together and can have its own actions.
+thing Account
+  owner: Text
+  balance: Decimal
+  history: List of Decimal
+
+  to deposit(amount: Decimal)
+    set me.balance = me.balance + amount
+    me.history.add(amount)
+
+  to withdraw(amount: Decimal), can fail
+    if amount > me.balance
+      fail "Not enough money: balance is {me.balance}, asked for {amount}"
+    set me.balance = me.balance - amount
+    me.history.add(-amount)
+
+  to summary() -> Text
+    give "{me.owner} has Rs {me.balance}"
+
+var account = Account(owner: "Kabir", balance: 100, history: [])
+account.deposit(250)
+show account.summary()
+
+attempt
+  account.withdraw(500)
+if it fails as problem
+  show "Couldn't withdraw: {problem}"
+
+account.withdraw(50)
+show account.summary()
+show "History: {account.history}"
+show account

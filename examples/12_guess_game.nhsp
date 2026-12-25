@@ -1,0 +1,18 @@
+-- A number guessing game (interactive).
+let secret = random(1, 50)
+var tries = 0
+show "I'm thinking of a number from 1 to 50."
+repeat forever
+  let guess = ask("Your guess:").to_number()
+  check guess
+    when nothing
+      show "Please type a number."
+    when some(n)
+      set tries = tries + 1
+      if n < secret
+        show "Higher!"
+      else if n > secret
+        show "Lower!"
+      else
+        show "Yes! {secret} in {tries} tries."
+        stop

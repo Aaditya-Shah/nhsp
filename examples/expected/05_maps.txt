@@ -1,0 +1,8 @@
+Momo costs 150 rupees
+Do we sell pizza? no
+Pizza price: 0
+chiya: Rs 30
+lassi: Rs 90
+momo: Rs 150
+tea: Rs 45
+Menu: chiya, lassi, momo, tea

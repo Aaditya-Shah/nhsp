@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, name: linux-x64 }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, name: windows-x64 }
+          - { os: macos-latest, target: aarch64-apple-darwin, name: macos-arm64 }
+          - { os: macos-13, target: x86_64-apple-darwin, name: macos-x64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build
+        run: cargo build --release -p nhsp --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          dir="nhsp-${GITHUB_REF_NAME#v}-${{ matrix.name }}"
+          [ "$GITHUB_REF_TYPE" = "tag" ] || dir="nhsp-dev-${{ matrix.name }}"
+          mkdir "$dir"
+          bin=target/${{ matrix.target }}/release/nhsp
+          [ -f "$bin.exe" ] && bin="$bin.exe"
+          cp "$bin" "$dir/"
+          cp -r examples README.md LICENSE-MIT LICENSE-APACHE "$dir/"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z a "$dir.zip" "$dir" > /dev/null
+          else
+            zip -qr "$dir.zip" "$dir"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhsp-${{ matrix.name }}
+          path: nhsp-*.zip
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

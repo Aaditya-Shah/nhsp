@@ -1,0 +1,5 @@
+Kabir has Rs 350
+Couldn't withdraw: Not enough money: balance is 350, asked for 500
+Kabir has Rs 300
+History: [250, -50]
+Account(owner: "Kabir", balance: 300, history: [250, -50])

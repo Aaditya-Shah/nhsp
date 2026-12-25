@@ -1,0 +1,2 @@
+-- The smallest NHSP program.
+show "Hello, world!"

@@ -1,0 +1,7 @@
+-- Any Rust crate from crates.io works. Call it with `crate::function`.
+use rust "fastrand" version "2"
+
+let dice = fastrand::i64(1 to 6)
+show "You rolled a {dice}"
+let coin = fastrand::bool()
+show "Coin landed heads: {coin}"

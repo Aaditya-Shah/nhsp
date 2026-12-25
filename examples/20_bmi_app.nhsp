@@ -1,0 +1,20 @@
+-- A BMI calculator app.
+var weight = 65.0
+var height_cm = 170.0
+
+window "BMI Calculator", size 440 by 420
+  title "BMI Calculator"
+  card
+    text "Weight: {weight.round()} kg"
+    slider weight from 30.0 to 150.0
+    text "Height: {height_cm.round()} cm"
+    slider height_cm from 120.0 to 220.0
+  let metres = height_cm / 100
+  let bmi = weight / (metres * metres)
+  title "{bmi.round_to(1)}"
+  if bmi < 18.5
+    note "Underweight"
+  else if bmi < 25
+    note "Healthy range"
+  else
+    note "Above the healthy range"

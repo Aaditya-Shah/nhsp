@@ -1,0 +1,24 @@
+-- Names that stay the same use `let`. Names that change use `var`.
+let name = "Mira"
+let age = 21
+let height = 1.68
+let likes_tea = yes
+
+var score = 10
+set score = score + 5
+
+show "{name} is {age} years old and {height} m tall."
+show "Likes tea: {likes_tea}. Score: {score}"
+
+-- A Maybe value can be nothing.
+var nickname: Maybe Text = nothing
+show "Nickname: {nickname}"
+set nickname = "Miri"
+show "Nickname now: {nickname.or("none")}"
+
+-- Text and numbers join with +.
+show "Next year " + name + " will be " + (age + 1)
+
+-- Whole numbers divided give an exact answer.
+show "7 / 2 = {7 / 2}"
+show "Rounded: {(7 / 2).round()}"

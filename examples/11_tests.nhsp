@@ -1,0 +1,19 @@
+-- Run with: nhsp test examples/11_tests.nhsp
+to celsius_to_fahrenheit(c: Decimal) -> Decimal
+  give c * 9 / 5 + 32
+
+to is_palindrome(word: Text) -> Bool
+  let clean = word.lower()
+  give clean is clean.reversed()
+
+test "water boils at 212F"
+  expect celsius_to_fahrenheit(100) is 212
+
+test "freezing point"
+  expect celsius_to_fahrenheit(0) is 32
+
+test "palindromes"
+  expect is_palindrome("Malayalam")
+  expect not is_palindrome("Nepal")
+
+show "Body temperature: {celsius_to_fahrenheit(37).round_to(1)}F"

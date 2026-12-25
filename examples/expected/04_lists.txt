@@ -1,0 +1,9 @@
+Marks: [72, 95, 58, 81, 66]
+Count: 5, total: 372, average: 74.4
+Highest: 95, lowest: 58
+Sorted: [58, 66, 72, 81, 95]
+First: 72, last: 66
+Doubled: [144, 190, 116, 162, 132]
+Passed: [72, 95, 81, 66] (4 students)
+Anyone above 90? yes
+Hari, Ram, Sita

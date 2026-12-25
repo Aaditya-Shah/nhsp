@@ -1,0 +1,17 @@
+[package]
+name = "nhsp-std"
+description = "Runtime library used by programs written in Nex Hunter Sky Portal (NHSP)"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[features]
+default = []
+ui = ["dep:eframe"]
+net = ["dep:ureq"]
+python = ["dep:serde_json"]
+
+[dependencies]
+eframe = { version = "0.33", optional = true }
+ureq = { version = "3", optional = true }
+serde_json = { version = "1", optional = true }

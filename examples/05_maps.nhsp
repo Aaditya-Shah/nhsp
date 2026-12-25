@@ -1,0 +1,13 @@
+-- A Map links keys to values.
+var prices = {"tea": 40, "momo": 150, "lassi": 90}
+prices.set("chiya", 30)
+set prices["tea"] = 45
+
+show "Momo costs {prices["momo"]} rupees"
+show "Do we sell pizza? {prices.has("pizza")}"
+show "Pizza price: {prices.get("pizza").or(0)}"
+
+for each item, price in prices
+  show "{item}: Rs {price}"
+
+show "Menu: {prices.keys().join(", ")}"

@@ -1,0 +1,26 @@
+-- A `choice` is a value that is one of several options.
+choice Shape
+  Circle(radius: Decimal)
+  Rectangle(width: Decimal, height: Decimal)
+  Point
+
+to area(s: Shape) -> Decimal
+  check s
+    when Circle(r) -> give pi() * r * r
+    when Rectangle(w, h) -> give w * h
+    when Point -> give 0
+
+let shapes = [Circle(1), Rectangle(2, 3.5), Point]
+for each s in shapes
+  show "{s} has area {area(s).round_to(2)}"
+
+-- `check` also works on numbers and text.
+to describe(temperature: Number) -> Text
+  check temperature
+    when -50 to 0 -> give "freezing"
+    when 1 to 15 -> give "cold"
+    when 16 to 25 -> give "pleasant"
+    otherwise -> give "hot"
+
+for each t in [-3, 10, 22, 38]
+  show "{t}°C is {describe(t)}"

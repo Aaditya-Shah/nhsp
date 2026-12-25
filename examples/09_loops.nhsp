@@ -1,0 +1,27 @@
+-- FizzBuzz, with every kind of loop.
+for each n in 1 to 15
+  if n % 15 is 0
+    show "FizzBuzz"
+  else if n % 3 is 0
+    show "Fizz"
+  else if n % 5 is 0
+    show "Buzz"
+  else
+    show n
+
+var countdown = 3
+while countdown > 0
+  show "{countdown}..."
+  set countdown = countdown - 1
+show "Lift off!"
+
+repeat 2 times
+  show "hip hip hooray"
+
+-- `skip` jumps to the next item, `stop` leaves the loop.
+for each n in 1 until 100
+  if n.is_odd()
+    skip
+  if n > 10
+    stop
+  show "even: {n}"

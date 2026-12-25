@@ -1,0 +1,5 @@
+Age is 21
+Problem with "abc": "abc" is not a number
+Problem with "-4": age can't be negative
+Total: 50
+Stopped: "x" is not a number

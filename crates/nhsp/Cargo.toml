@@ -1,0 +1,16 @@
+[package]
+name = "nhsp"
+description = "The nhsp command: build, run and test Nex Hunter Sky Portal programs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "nhsp"
+path = "src/main.rs"
+
+[dependencies]
+nhsp-front = { path = "../nhsp-front" }
+nhsp-rust = { path = "../nhsp-rust" }

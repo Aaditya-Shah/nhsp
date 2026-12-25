@@ -1,0 +1,15 @@
+-- Programs can't touch files unless the file says so at the top.
+allow files
+
+let path = "nhsp_notes.txt"
+attempt
+  write_file(path, "Buy milk\n")
+  append_file(path, "Call grandma\n")
+  let notes = read_file(path).lines()
+  show "I saved {notes.length} notes:"
+  for each n in notes
+    show "- {n}"
+  delete_file(path)
+  show "Cleaned up: file still there? {file_exists(path)}"
+if it fails as problem
+  show "File trouble: {problem}"

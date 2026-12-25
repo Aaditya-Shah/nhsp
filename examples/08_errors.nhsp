@@ -1,0 +1,26 @@
+-- Actions that can go wrong say `can fail`. Callers must handle it.
+to parse_age(text: Text) -> Number, can fail
+  check text.to_number()
+    when some(n)
+      if n < 0
+        fail "age can't be negative"
+      give n
+    when nothing
+      fail "\"{text}\" is not a number"
+
+for each input in ["21", "abc", "-4"]
+  attempt
+    let age = parse_age(input)
+    show "Age is {age}"
+  if it fails as problem
+    show "Problem with \"{input}\": {problem}"
+
+-- Inside another `can fail` action, failures pass upward by themselves.
+to total_age(a: Text, b: Text) -> Number, can fail
+  give parse_age(a) + parse_age(b)
+
+attempt
+  show "Total: {total_age("20", "30")}"
+  show "Total: {total_age("20", "x")}"
+if it fails
+  show "Stopped: {problem}"

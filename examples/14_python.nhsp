@@ -1,0 +1,14 @@
+-- Python modules are one line away. Needs Python 3 installed.
+allow python
+use python "statistics"
+use python "math"
+
+let marks = [72, 95, 58, 81, 66]
+attempt
+  let middle = statistics.median(marks)
+  let spread = statistics.stdev(marks)
+  show "Median mark: {middle}"
+  show "Spread: {spread.to_decimal().round_to(2)}"
+  show "10! = {math.factorial(10)}"
+if it fails as problem
+  show "Python problem: {problem}"

@@ -1,0 +1,5 @@
+-- Split a program over several files with `use file`.
+use file "lib/greetings.nhsp"
+
+show greeting("Asha", 9)
+show greeting("Asha", 20)

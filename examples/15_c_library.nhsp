@@ -1,0 +1,9 @@
+-- Call functions from a C library. C code isn't checked for safety,
+-- so it needs `allow c`.
+allow c
+use c library "m"
+  to pow(x: Decimal, y: Decimal) -> Decimal
+  to hypot(x: Decimal, y: Decimal) -> Decimal
+
+show "2 to the power 10 is {pow(2, 10)}"
+show "A 3-4 triangle has a long side of {hypot(3, 4)}"

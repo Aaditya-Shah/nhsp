@@ -1,0 +1,7 @@
+Circle(1) has area 3.14
+Rectangle(2, 3.5) has area 7
+Point has area 0
+-3°C is freezing
+10°C is cold
+22°C is pleasant
+38°C is hot

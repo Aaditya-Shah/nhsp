@@ -1,0 +1,19 @@
+-- Lists hold many values of one type.
+var marks = [72, 95, 58, 81]
+marks.add(66)
+
+show "Marks: {marks}"
+show "Count: {marks.length}, total: {marks.sum()}, average: {marks.average().round_to(1)}"
+show "Highest: {marks.max().or(0)}, lowest: {marks.min().or(0)}"
+show "Sorted: {marks.sorted()}"
+show "First: {marks[0]}, last: {marks[-1]}"
+
+-- Short actions with `->` work on every item.
+let doubled = marks.map(m -> m * 2)
+let passed = marks.keep(m -> m >= 60)
+show "Doubled: {doubled}"
+show "Passed: {passed} ({marks.count(m -> m >= 60)} students)"
+show "Anyone above 90? {marks.any(m -> m > 90)}"
+
+let names = ["Sita", "Ram", "Hari"]
+show names.sorted().join(", ")

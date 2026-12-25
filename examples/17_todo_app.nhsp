@@ -1,0 +1,27 @@
+-- A to-do list app.
+var tasks = ["Learn NHSP", "Build an app"]
+var done: List of Bool = [no, no]
+var new_task = ""
+
+window "My Tasks", size 460 by 520
+  title "My Tasks"
+  note "{done.count(d -> d)} of {tasks.length} done"
+  card
+    for each i in 0 until tasks.length
+      checkbox tasks[i], done[i]
+  row
+    input new_task, "Something to do..."
+    if button "Add"
+      if not new_task.trim().is_empty()
+        tasks.add(new_task.trim())
+        done.add(no)
+        set new_task = ""
+  if button "Clear finished"
+    var keep_tasks: List of Text = []
+    var keep_done: List of Bool = []
+    for each i in 0 until tasks.length
+      if not done[i]
+        keep_tasks.add(tasks[i])
+        keep_done.add(no)
+    set tasks = keep_tasks
+    set done = keep_done

@@ -1,0 +1,11 @@
+[Kathmandu is a lovely valley]
+Upper: KATHMANDU IS A LOVELY VALLEY
+Words: ["Kathmandu", "is", "a", "lovely", "valley"]
+Has 'valley'? yes
+Letters: 28
+Swap: Kathmandu is a busy valley
+First letter: K, last: y
+Price is {not code}
+Hello ram
+Hello sita
+Hello hari

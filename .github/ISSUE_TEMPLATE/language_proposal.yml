@@ -1,0 +1,23 @@
+name: Language proposal
+description: Suggest a new keyword, statement or rule
+labels: [proposal]
+body:
+  - type: textarea
+    id: nhsp
+    attributes:
+      label: The NHSP you'd write
+      render: nhsp
+    validations:
+      required: true
+  - type: textarea
+    id: rust
+    attributes:
+      label: The Rust it should become
+      render: rust
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is the one sensible spelling
+      description: NHSP keeps exactly one way to say each thing. Explain why nothing existing already covers this.
+    validations:
+      required: true

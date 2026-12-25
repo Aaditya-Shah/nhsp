@@ -1,0 +1,14 @@
+-- A desktop app with the built-in UI kit.
+var clicks = 0
+var step = 1
+
+window "Counter", size 420 by 340
+  title "Counter"
+  text "You clicked {clicks} times"
+  row
+    button "Add {step}" -> set clicks = clicks + step
+    button "Reset" -> set clicks = 0
+  space
+  note "How much each click adds"
+  slider step from 1 to 10
+  progress clicks / 100

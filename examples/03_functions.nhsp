@@ -1,0 +1,20 @@
+-- Functions start with `to` and hand back a value with `give`.
+to area(width: Decimal, height: Decimal) -> Decimal
+  give width * height
+
+to greet(person: Text)
+  show "Namaste, {person}!"
+
+to grade(marks: Number) -> Text
+  if marks >= 80
+    give "A"
+  else if marks >= 60
+    give "B"
+  else
+    give "C"
+
+greet("Aarav")
+show "A 3 by 4.5 room is {area(3, 4.5)} square metres."
+show "72 marks is grade {grade(72)}"
+-- Inputs can be named, in any order.
+show "Named inputs: {area(height: 2, width: 5)}"

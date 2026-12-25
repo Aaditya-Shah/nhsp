@@ -1,0 +1,14 @@
+-- Working with text.
+let sentence = "  Kathmandu is a lovely valley  "
+let clean = sentence.trim()
+show "[{clean}]"
+show "Upper: {clean.upper()}"
+show "Words: {clean.words()}"
+show "Has 'valley'? {clean.contains("valley")}"
+show "Letters: {clean.length}"
+show "Swap: {clean.replace("lovely", "busy")}"
+show "First letter: {clean[0]}, last: {clean[-1]}"
+show "Price is \{not code\}"
+let csv = "ram,sita,hari"
+for each n in csv.split(",")
+  show "Hello {n}"

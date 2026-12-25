@@ -1,0 +1,7 @@
+-- A helper file: only functions, things and choices go here.
+to greeting(name: Text, hour: Number) -> Text
+  if hour < 12
+    give "Good morning, {name}"
+  else if hour < 18
+    give "Good afternoon, {name}"
+  give "Good evening, {name}"
