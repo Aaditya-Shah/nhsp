@@ -12,6 +12,6 @@ net = ["dep:ureq"]
 python = ["dep:serde_json"]
 
 [dependencies]
-eframe = { version = "0.33", optional = true }
+eframe = { version = "0.38", optional = true }
 ureq = { version = "3", optional = true }
 serde_json = { version = "1", optional = true }
